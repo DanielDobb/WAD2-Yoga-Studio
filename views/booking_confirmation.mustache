@@ -2,16 +2,20 @@
 {{> head}}
 {{> header}}
 
-<h1>Booking Confirmation</h1>
-<p>Your booking has been created.</p>
+<article style="text-align: center; margin-top: 40px;">
+  <h1 style="color: #28a745;">🎉 Booking Confirmed!</h1>
+  <p>Your booking has been successfully created and saved to the database.</p>
 
-<dl class="kv">
-  <dt>ID</dt><dd>{{booking.id}}</dd>
-  <dt>Type</dt><dd>{{booking.type}}</dd>
-  <dt>Status</dt><dd>{{booking.status}}</dd>
-  <dt>Created</dt><dd>{{booking.createdAt}}</dd>
-</dl>
+  <div style="background: #f9f9f9; padding: 20px; border-radius: 8px; max-width: 400px; margin: 20px auto; text-align: left;">
+    <dl class="kv">
+      <dt><strong>Booking ID:</strong></dt><dd>{{booking._id}}{{booking.id}}</dd>
+      <dt><strong>Type:</strong></dt><dd>{{booking.type}}</dd>
+      <dt><strong>Status:</strong></dt><dd>{{booking.status}}</dd>
+      <dt><strong>Created:</strong></dt><dd>{{booking.createdAt}}</dd>
+    </dl>
+  </div>
 
-<p><a class="btn" href></p>
+  <p><a href="/" class="btn primary">Return to Dashboard</a></p>
+</article>
 
-{{>
+{{> footer}}

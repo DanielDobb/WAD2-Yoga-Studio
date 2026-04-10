@@ -1,4 +1,3 @@
-
 {{> head}}
 {{> header}}
 
@@ -12,7 +11,7 @@
 
   <section>
     <h2>Book the full course</h2>
-   <form action="/courses/{{course.id}}/book" method="post">  <!-- If you add CSRF later: <input type="hidden" name="_csrf" value="{{csrfToken}}"> -->
+    <form action="/courses/{{course._id}}/book" method="POST">  
       <input type="hidden" name="userId" value="{{user._id}}">
       <button class="btn primary" type="submit">Book full course</button>
     </form>
@@ -34,7 +33,8 @@
           <td>{{remaining}}</td>
           <td>
             {{#../course.allowDropIn}}
-            <form method="postook
+            <form action="/sessions/{{_id}}/book" method="POST">
+              <input type="hidden" name="userId" value="{{user._id}}">
               <button class="btn" type="submit" {{#isFull}}disabled{{/isFull}}>Book this session</button>
             </form>
             {{/../course.allowDropIn}}

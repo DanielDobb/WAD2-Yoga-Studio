@@ -64,7 +64,6 @@
 
 // const PORT = process.env.PORT || 3000;
 // app.listen(PORT, () => console.log(`Yoga booking running`, `port ${PORT}`));
-
 // index.js
 import express from "express";
 import cookieParser from "cookie-parser";
@@ -110,14 +109,20 @@ app.use(attachDemoUser);
 // Health
 app.get("/health", (req, res) => res.json({ ok: true }));
 
-// JSON API routes
-// app.use('/auth', authRoutes);
-app.use("/courses", courseRoutes);
-app.use("/sessions", sessionRoutes);
-app.use("/bookings", bookingRoutes);
+// ====================================================
+// THE FIX: ROUTING ORDER AND API NAMESPACING
+// ====================================================
 
-// SSR view routes
+// 1. SSR View Routes (The Website - comes first!)
 app.use("/", viewRoutes);
+
+// 2. JSON API Routes (The Data - tucked safely under /api)
+// app.use('/api/auth', authRoutes);
+app.use("/api/courses", courseRoutes);
+app.use("/api/sessions", sessionRoutes);
+app.use("/api/bookings", bookingRoutes);
+
+// ====================================================
 
 // Errors
 export const not_found = (req, res) =>

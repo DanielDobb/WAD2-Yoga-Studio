@@ -11,9 +11,15 @@
 
   <section>
     <h2>Book the full course</h2>
-    <form action="/courses/{{course.id}}/book" method="POST">
+    <form id="magicBookForm" method="POST">
       <button class="btn primary" type="submit">Book full course</button>
     </form>
+    
+    <script>
+      // This script grabs the exact URL you are on and adds '/book' to it
+      const currentUrl = window.location.pathname; 
+      document.getElementById('magicBookForm').action = currentUrl + '/book';
+    </script>
   </section>
 
   <section>
@@ -32,7 +38,7 @@
           <td>{{remaining}}</td>
           <td>
             {{#../course.allowDropIn}}
-            <form action="/sessions/{{id}}/book" method="POST">
+            <form action="/sessions/{{_id}}/book" method="POST">
               <button class="btn" type="submit" {{#isFull}}disabled{{/isFull}}>Book this session</button>
             </form>
             {{/../course.allowDropIn}}
